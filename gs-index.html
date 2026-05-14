@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>古诗 · 汉字笔画顺序</title>
+<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js">
+</script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ---- Background ---- */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: url('01.jpg') center / cover no-repeat;
+  opacity: 0.18;
+  z-index: -1;
+  pointer-events: none;
+}
+
+body {
+  background: #f5f0e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'KaiTi', 'STKaiti', 'Noto Serif SC', 'SimSun', serif;
+}
+
+/* ---- Main Layout ---- */
+.container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: row;
+  padding: 16px;
+  gap: 16px;
+}
+
+/* ---- Left Column ---- */
+.left {
+  flex: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  min-width: 0;
+  position: relative;
+  z-index: 0;
+  /* ink-wash landscape */
+  background:
+    radial-gradient(circle 70px at 80% 8%, rgba(210,175,120,0.8) 0%, transparent 70%),
+    radial-gradient(ellipse 600px 340px at 15% 100%, rgba(120,95,75,0.8) 0%, transparent 70%),
+    radial-gradient(ellipse 500px 300px at 70% 100%, rgba(110,90,70,0.8) 0%, transparent 65%),
+    radial-gradient(ellipse 300px 200px at 45% 100%, rgba(120,95,75,0.8) 0%, transparent 60%),
+    radial-gradient(ellipse 200px 120px at 60% 100%, rgba(110,85,65,0.8) 0%, transparent 55%);
+  animation: mountainBreathe 8s ease-in-out infinite alternate;
+}
+
+@keyframes mountainBreathe {
+  0%   { background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%; background-position: 0 0, 0 0, 0 0, 0 0, 0 0; }
+  100% { background-size: 105% 100%, 103% 100%, 104% 100%, 102% 100%, 103% 100%; background-position: -3px 0, 2px 0, -2px 0, 1px 0, -1px 0; }
+}
+
+/* Drifting mist */
+.left::before {
+  content: '';
+  position: absolute;
+  top: 15%;
+  left: 0;
+  right: 0;
+  height: 50%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 450px 100px at 25% 35%, rgba(200,185,165,0.6) 0%, transparent 100%),
+    radial-gradient(ellipse 350px 80px at 60% 50%, rgba(200,185,165,0.5) 0%, transparent 100%),
+    radial-gradient(ellipse 300px 70px at 40% 70%, rgba(200,185,165,0.4) 0%, transparent 100%);
+  animation: mistDrift 10s ease-in-out infinite alternate;
+}
+
+@keyframes mistDrift {
+  0%   { transform: translateX(-25px) scaleX(0.95); opacity: 0.4; }
+  50%  { transform: translateX(5px)   scaleX(1.02); opacity: 0.8; }
+  100% { transform: translateX(30px)  scaleX(0.95); opacity: 0.5; }
+}
+
+/* Floating ink dots / petals */
+.left::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle 5px at 18% 22%, rgba(220,140,100,0.8) 0%, transparent 100%),
+    radial-gradient(circle 4px at 52% 15%, rgba(220,140,100,0.8) 0%, transparent 100%),
+    radial-gradient(circle 4px at 78% 28%, rgba(220,140,100,0.8) 0%, transparent 100%),
+    radial-gradient(circle 5px at 32% 48%, rgba(220,140,100,0.8) 0%, transparent 100%),
+    radial-gradient(circle 3px at 68% 55%, rgba(220,140,100,0.8) 0%, transparent 100%),
+    radial-gradient(circle 4px at 42% 72%, rgba(220,140,100,0.8) 0%, transparent 100%);
+  animation: petalFloat 6s ease-in-out infinite;
+}
+
+@keyframes petalFloat {
+  0%, 100% { transform: translateY(0px)  translateX(0px);  opacity: 0.3; }
+  20%      { transform: translateY(-10px) translateX(6px);  opacity: 0.8; }
+  40%      { transform: translateY(-4px)  translateX(-4px); opacity: 0.6; }
+  60%      { transform: translateY(-14px) translateX(8px);  opacity: 1.0; }
+  80%      { transform: translateY(-7px)  translateX(-6px); opacity: 0.5; }
+}
+
+.controls-wrap {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.controls { display: flex; gap: 10px; }
+
+.btn {
+  padding: 7px 22px;
+  border: none;
+  border-radius: 30px;
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn:active { transform: scale(0.96); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+.btn-play { background: #e67e22; color: #fff; }
+.btn-play:hover:not(:disabled) { background: #d35400; }
+
+.btn-reset { background: #3498db; color: #fff; }
+.btn-reset:hover:not(:disabled) { background: #2980b9; }
+
+.btn-loop { background: #9b59b6; color: #fff; }
+.btn-loop:hover:not(:disabled) { background: #8e44ad; }
+.btn-loop.active { background: #e74c3c; }
+.btn-loop.active:hover:not(:disabled) { background: #c0392b; }
+
+.hint {
+  font-size: 13px;
+  color: #aaa;
+  letter-spacing: 1px;
+}
+
+/* ---- Character Grid ---- */
+.grid-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.row {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.cell {
+  position: relative;
+  background: rgba(255,255,255,0.88);
+  border-radius: 8px;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.06);
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  -webkit-tap-highlight-color: transparent;
+  aspect-ratio: 1 / 1;
+  flex: 0 0 auto;
+}
+
+.cell:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+}
+
+.cell svg { position: relative; z-index: 1; display: block; }
+
+.grid-empty {
+  text-align: center;
+  color: #bbb;
+  font-size: 15px;
+  padding: 20px;
+}
+
+.footer {
+  text-align: center;
+  font-size: 11px;
+  color: #bbb;
+  font-family: sans-serif;
+  flex-shrink: 0;
+}
+
+/* ---- Right Column ---- */
+.right {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.switcher {
+  flex: 1;
+  background: rgba(255,252,247,0.85);
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+.switcher-header {
+  font-size: 15px;
+  color: #888;
+  letter-spacing: 2px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* ---- Auto-resize Textarea ---- */
+.switcher textarea {
+  width: 100%;
+  padding: 8px 12px;
+  border: 2px solid #e8e0d6;
+  border-radius: 8px;
+  font-family: 'KaiTi', 'STKaiti', 'Noto Serif SC', 'SimSun', serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #333;
+  background: rgba(255,255,255,0.7);
+  resize: none;
+  outline: none;
+  transition: border-color 0.2s;
+  overflow-y: auto;
+  min-height: 52px;
+  max-height: 38vh;
+  flex-shrink: 0;
+}
+
+.switcher textarea:focus {
+  border-color: #d35400;
+}
+
+.switcher-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.btn-apply {
+  background: #27ae60;
+  color: #fff;
+  padding: 7px 28px;
+  border: none;
+  border-radius: 30px;
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-apply:hover { background: #219a52; }
+.btn-apply:active { transform: scale(0.96); }
+
+/* ---- Collection ---- */
+.collection-divider {
+  font-size: 13px;
+  color: #bbb;
+  text-align: center;
+  letter-spacing: 2px;
+  padding-top: 4px;
+  border-top: 1px solid #eee;
+  flex-shrink: 0;
+}
+
+.collection {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.collection-item {
+  display: flex;
+  align-items: center;
+  padding: 7px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.12s;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.collection-item:hover {
+  background: rgba(0,0,0,0.04);
+}
+
+.collection-item.active {
+  background: rgba(230, 126, 22, 0.10);
+}
+
+.collection-item.active .collect-title {
+  color: #d35400;
+  font-weight: bold;
+}
+
+.collect-num {
+  font-size: 13px;
+  color: #bbb;
+  min-width: 28px;
+  flex-shrink: 0;
+  text-align: right;
+  pointer-events: none;
+}
+
+.collection-item.active .collect-num {
+  color: #e67e22;
+  font-weight: bold;
+}
+
+.collect-title {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  color: #555;
+  pointer-events: none;
+}
+
+.collect-del {
+  background: none;
+  border: none;
+  color: #ccc;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 0 2px;
+  line-height: 1;
+  transition: color 0.12s;
+  flex-shrink: 0;
+}
+
+.collect-del:hover { color: #e74c3c; }
+
+.collect-empty {
+  text-align: center;
+  color: #ccc;
+  font-size: 13px;
+  padding: 16px 0;
+}
+
+/* ---- Search ---- */
+.collection-search {
+  flex-shrink: 0;
+  padding: 0 0 4px 0;
+}
+
+.collection-search input {
+  width: 100%;
+  padding: 5px 10px;
+  border: 1px solid #e0d8ce;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  background: rgba(255,255,255,0.6);
+  transition: border-color 0.2s;
+}
+.collection-search input:focus {
+  border-color: #d35400;
+}
+
+/* ---- Custom Confirm Modal ---- */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  align-items: center;
+  justify-content: center;
+}
+.modal-overlay.active { display: flex; }
+
+.modal-box {
+  background: #fffcf7;
+  border-radius: 14px;
+  padding: 28px 36px 22px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  text-align: center;
+  min-width: 260px;
+  max-width: 90vw;
+}
+
+.modal-msg {
+  font-size: 17px;
+  color: #333;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.btn-cancel {
+  background: #e0d8ce;
+  color: #555;
+}
+.btn-cancel:hover { background: #d0c8bc; }
+
+.btn-danger {
+  background: #e74c3c;
+  color: #fff;
+}
+.btn-danger:hover { background: #c0392b; }
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .container { flex-direction: column; padding: 10px; gap: 10px; }
+  .right { flex: none; height: 35%; }
+  .left  { flex: 1; }
+  .switcher textarea { font-size: 15px; }
+}
+
+@media (max-width: 400px) {
+  .container { padding: 6px; gap: 6px; }
+  .btn { padding: 5px 14px; font-size: 12px; }
+  .switcher { padding: 10px; }
+  .switcher textarea { font-size: 13px; padding: 6px 10px; }
+  .switcher-header { font-size: 13px; }
+  .collection-item { padding: 5px 8px; }
+  .collect-title { font-size: 13px; }
+}
+
+/* ---- Password Gate ---- */
+.password-overlay {
+  position: fixed;
+  z-index: 99999;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.password-box {
+  background: #fffcf7;
+  border-radius: 16px;
+  padding: 36px 40px 30px;
+  box-shadow: 0 12px 48px rgba(0,0,0,0.25);
+  text-align: center;
+  min-width: 280px;
+}
+
+.password-title {
+  font-size: 20px;
+  color: #333;
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+}
+
+.password-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid #e0d8ce;
+  border-radius: 8px;
+  font-size: 18px;
+  text-align: center;
+  outline: none;
+  font-family: inherit;
+  background: rgba(255,255,255,0.8);
+  transition: border-color 0.2s;
+}
+.password-input:focus {
+  border-color: #d35400;
+}
+
+.password-error {
+  display: none;
+  color: #e74c3c;
+  font-size: 14px;
+  margin-top: 10px;
+}
+.password-error.active { display: block; }
+
+.op-pwd-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 2px solid #e0d8ce;
+  border-radius: 8px;
+  font-size: 18px;
+  text-align: center;
+  outline: none;
+  font-family: inherit;
+  background: rgba(255,255,255,0.8);
+  transition: border-color 0.2s;
+}
+.op-pwd-input:focus { border-color: #d35400; }
+
+</style>
+</head>
+<body>
+
+<!-- Password Gate -->
+<div class="password-overlay" id="passwordOverlay">
+  <div class="password-box">
+    <div class="password-title">🔒 请输入口令</div>
+    <input class="password-input" id="passwordInput" type="password" placeholder="请输入口令…" autofocus>
+    <div class="password-error" id="passwordError">口令错误，请重试</div>
+    <button class="btn btn-play" id="passwordBtn">确认</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- LEFT: Poem + Controls + Grid -->
+  <div class="left">
+    <div class="controls-wrap">
+      <div class="controls">
+        <button class="btn btn-play"   id="playAllBtn">▶ 播放全部</button>
+        <button class="btn btn-loop"   id="loopBtn">🔁 循环</button>
+        <button class="btn btn-reset"  id="resetBtn">⟳ 重置</button>
+      </div>
+      <div class="hint">✎ 点击汉字看笔画顺序</div>
+    </div>
+
+    <div class="grid-wrap">
+      <div class="grid" id="grid"></div>
+    </div>
+
+    <div class="footer">笔画数据来自 hanziwriter.org</div>
+  </div>
+
+  <!-- RIGHT: Switcher + Collection -->
+  <div class="right">
+    <div class="switcher">
+      <div class="switcher-header">✏ 输入 / 切换古诗</div>
+      <textarea id="poemInput" spellcheck="false" placeholder="粘贴或输入古诗文本…"></textarea>
+      <div class="switcher-actions">
+        <button class="btn-apply" id="applyBtn">✓ 应用并收藏</button>
+      </div>
+      <div class="collection-divider">📖 我的收藏</div>
+      <div class="collection-search">
+        <input type="text" id="searchInput" placeholder="🔍 搜索古诗…">
+      </div>
+      <div class="collection" id="collection"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Custom Confirm Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <div class="modal-msg" id="modalMsg"></div>
+    <div class="modal-actions">
+      <button class="btn btn-cancel" id="modalCancel">取消</button>
+      <button class="btn btn-danger" id="modalConfirm">确定</button>
+    </div>
+  </div>
+</div>
+
+<!-- Operation Password Modal -->
+<div class="modal-overlay" id="opPwdOverlay">
+  <div class="modal-box">
+    <div class="modal-msg" style="margin-bottom:12px;">请输入操作口令</div>
+    <input class="op-pwd-input" id="opPwdInput" type="password" placeholder="请输入口令…" autofocus>
+    <div class="password-error" id="opPwdError">口令错误</div>
+    <div class="modal-actions" style="margin-top:14px;">
+      <button class="btn btn-cancel" id="opPwdCancel">取消</button>
+      <button class="btn btn-play" id="opPwdConfirm">确定</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     Password Gate
+     ============================================================ */
+  var pwdOverlay  = document.getElementById('passwordOverlay');
+  var pwdInput    = document.getElementById('passwordInput');
+  var pwdBtn      = document.getElementById('passwordBtn');
+  var pwdError    = document.getElementById('passwordError');
+  var PASSWORD    = '654321';
+
+  var pwdHandler = function () {
+    if (pwdInput.value === PASSWORD) {
+      pwdOverlay.style.display = 'none';
+      initApp();
+    } else {
+      pwdError.classList.add('active');
+      pwdInput.value = '';
+      pwdInput.focus();
+    }
+  };
+
+  pwdBtn.addEventListener('click', pwdHandler);
+  pwdInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') pwdHandler();
+  });
+
+  function initApp() {
+    /* ============================================================
+       DOM
+       ============================================================ */
+  var gridEl      = document.getElementById('grid');
+  var playAllBtn  = document.getElementById('playAllBtn');
+  var resetBtn    = document.getElementById('resetBtn');
+  var loopBtn     = document.getElementById('loopBtn');
+  var poemInput   = document.getElementById('poemInput');
+  var applyBtn    = document.getElementById('applyBtn');
+  var collectionEl = document.getElementById('collection');
+  var searchInput  = document.getElementById('searchInput');
+
+  /* ============================================================
+     State
+     ============================================================ */
+  var writers      = [];
+  var isPlayAll    = false;
+  var isLooping    = false;
+  var currentRaw   = '';
+  var searchFilter  = '';
+
+  var poemCollection = [];
+  var poemIdCounter  = 0;
+  var currentPoemId  = null;
+
+  var DEFAULT_POEMS = [
+    '绝句\n〔唐〕杜甫\n两个黄鹂鸣翠柳，\n一行白鹭上青天。\n窗含西岭千秋雪，\n门泊东吴万里船。',
+    '池上\n〔唐〕白居易\n小娃撑小艇，\n偷采白莲回。\n不解藏踪迹，\n浮萍一道开。',
+    '春晓\n〔唐〕孟浩然\n春眠不觉晓，\n处处闻啼鸟。\n夜来风雨声，\n花落知多少。',
+    '古朗月行\n〔唐〕李白\n小时不识月，\n呼作白玉盘。\n又疑瑶台镜，\n飞在青云端。',
+    '画鸡\n〔明〕唐寅\n头上红冠不用裁，\n满身雪白走将来。\n平生不敢轻言语，\n一叫千门万户开。',
+    '江雪\n〔唐〕柳宗元\n千山鸟飞绝，\n万径人踪灭。\n孤舟蓑笠翁，\n独钓寒江雪。',
+    '所见\n〔清〕袁枚\n牧童骑黄牛，\n歌声振林樾。\n意欲捕鸣蝉，\n忽然闭口立。',
+    '敕勒歌\n〔北朝民歌〕\n敕勒川，阴山下。\n天似穹庐，笼盖四野。\n天苍苍，野茫茫，\n风吹草低见牛羊。',
+    '静夜思\n〔唐〕李白\n床前明月光，\n疑是地上霜。\n举头望明月，\n低头思故乡。',
+    '村居\n〔清〕高鼎\n草长莺飞二月天，\n拂堤杨柳醉春烟。\n儿童散学归来早，\n忙趁东风放纸鸢。',
+    '小儿垂钓\n〔唐〕胡令能\n蓬头稚子学垂纶，\n侧坐莓苔草映身。\n路人借问遥招手，\n怕得鱼惊不应人。',
+    '登鹳雀楼\n〔唐〕王之涣\n白日依山尽，\n黄河入海流。\n欲穷千里目，\n更上一层楼。',
+    '寻隐者不遇\n〔唐〕贾岛\n松下问童子，\n言师采药去。\n只在此山中，\n云深不知处。',
+    '江南\n〔汉乐府〕\n江南可采莲，\n莲叶何田田。\n鱼戏莲叶间。\n鱼戏莲叶东，\n鱼戏莲叶西，\n鱼戏莲叶南，\n鱼戏莲叶北。',
+    '长歌行\n〔汉乐府〕\n青青园中葵，\n朝露待日晞。\n阳春布德泽，\n万物生光辉。\n常恐秋节至，\n焜黄华叶衰。\n百川东到海，\n何时复西归？\n少壮不努力，\n老大徒伤悲！',
+    '咏鹅\n〔唐〕骆宾王\n鹅，鹅，鹅，\n曲项向天歌。\n白毛浮绿水，\n红掌拨清波。',
+    '风\n〔唐〕李峤\n解落三秋叶，\n能开二月花。\n过江千尺浪，\n入竹万竿斜。',
+    '咏柳\n〔唐〕贺知章\n碧玉妆成一树高，\n万条垂下绿丝绦。\n不知细叶谁裁出，\n二月春风似剪刀。',
+    '回乡偶书\n〔唐〕贺知章\n少小离家老大回，\n乡音无改鬓毛衰。\n儿童相见不相识，\n笑问客从何处来。',
+    '凉州词\n〔唐〕王之涣\n黄河远上白云间，\n一片孤城万仞山。\n羌笛何须怨杨柳，\n春风不度玉门关。',
+    '凉州词\n〔唐〕王翰\n葡萄美酒夜光杯，\n欲饮琵琶马上催。\n醉卧沙场君莫笑，\n古来征战几人回？',
+    '出塞\n〔唐〕王昌龄\n秦时明月汉时关，\n万里长征人未还。\n但使龙城飞将在，\n不教胡马度阴山。',
+    '芙蓉楼送辛渐\n〔唐〕王昌龄\n寒雨连江夜入吴，\n平明送客楚山孤。\n洛阳亲友如相问，\n一片冰心在玉壶。',
+    '鹿柴\n〔唐〕王维\n空山不见人，\n但闻人语响。\n返景入深林，\n复照青苔上。',
+    '送元二使安西\n〔唐〕王维\n渭城朝雨浥轻尘，\n客舍青青柳色新。\n劝君更尽一杯酒，\n西出阳关无故人。',
+    '九月九日忆山东兄弟\n〔唐〕王维\n独在异乡为异客，\n每逢佳节倍思亲。\n遥知兄弟登高处，\n遍插茱萸少一人。',
+    '望庐山瀑布\n〔唐〕李白\n日照香炉生紫烟，\n遥看瀑布挂前川。\n飞流直下三千尺，\n疑是银河落九天。',
+    '赠汪伦\n〔唐〕李白\n李白乘舟将欲行，\n忽闻岸上踏歌声。\n桃花潭水深千尺，\n不及汪伦送我情。',
+    '独坐敬亭山\n〔唐〕李白\n众鸟高飞尽，\n孤云独去闲。\n相看两不厌，\n只有敬亭山。',
+    '黄鹤楼送孟浩然之广陵\n〔唐〕李白\n故人西辞黄鹤楼，\n烟花三月下扬州。\n孤帆远影碧空尽，\n唯见长江天际流。',
+    '早发白帝城\n〔唐〕李白\n朝辞白帝彩云间，\n千里江陵一日还。\n两岸猿声啼不住，\n轻舟已过万重山。',
+    '望天门山\n〔唐〕李白\n天门中断楚江开，\n碧水东流至此回。\n两岸青山相对出，\n孤帆一片日边来。',
+    '别董大\n〔唐〕高适\n千里黄云白日曛，\n北风吹雁雪纷纷。\n莫愁前路无知己，\n天下谁人不识君？',
+    '春夜喜雨\n〔唐〕杜甫\n好雨知时节，\n当春乃发生。\n随风潜入夜，\n润物细无声。\n野径云俱黑，\n江船火独明。\n晓看红湿处，\n花重锦官城。',
+    '绝句（其二）\n〔唐〕杜甫\n迟日江山丽，\n春风花草香。\n泥融飞燕子，\n沙暖睡鸳鸯。',
+    '江畔独步寻花\n〔唐〕杜甫\n黄四娘家花满蹊，\n千朵万朵压枝低。\n留连戏蝶时时舞，\n自在娇莺恰恰啼。',
+    '枫桥夜泊\n〔唐〕张继\n月落乌啼霜满天，\n江枫渔火对愁眠。\n姑苏城外寒山寺，\n夜半钟声到客船。',
+    '滁州西涧\n〔唐〕韦应物\n独怜幽草涧边生，\n上有黄鹂深树鸣。\n春潮带雨晚来急，\n野渡无人舟自横。',
+    '游子吟\n〔唐〕孟郊\n慈母手中线，\n游子身上衣。\n临行密密缝，\n意恐迟迟归。\n谁言寸草心，\n报得三春晖？',
+    '早春呈水部张十八员外\n〔唐〕韩愈\n天街小雨润如酥，\n草色遥看近却无。\n最是一年春好处，\n绝胜烟柳满皇都。',
+    '渔歌子\n〔唐〕张志和\n西塞山前白鹭飞，\n桃花流水鳜鱼肥。\n青箬笠，绿蓑衣，\n斜风细雨不须归。',
+    '塞下曲\n〔唐〕卢纶\n月黑雁飞高，\n单于夜遁逃。\n欲将轻骑逐，\n大雪满弓刀。',
+    '望洞庭\n〔唐〕刘禹锡\n湖光秋月两相和，\n潭面无风镜未磨。\n遥望洞庭山水翠，\n白银盘里一青螺。',
+    '浪淘沙\n〔唐〕刘禹锡\n九曲黄河万里沙，\n浪淘风簸自天涯。\n如今直上银河去，\n同到牵牛织女家。',
+    '赋得古原草送别\n〔唐〕白居易\n离离原上草，\n一岁一枯荣。\n野火烧不尽，\n春风吹又生。\n远芳侵古道，\n晴翠接荒城。\n又送王孙去，\n萋萋满别情。',
+    '忆江南\n〔唐〕白居易\n江南好，\n风景旧曾谙。\n日出江花红胜火，\n春来江水绿如蓝。\n能不忆江南？',
+    '悯农（其一）\n〔唐〕李绅\n锄禾日当午，\n汗滴禾下土。\n谁知盘中餐，\n粒粒皆辛苦。',
+    '悯农（其二）\n〔唐〕李绅\n春种一粒粟，\n秋收万颗子。\n四海无闲田，\n农夫犹饿死。',
+    '山行\n〔唐〕杜牧\n远上寒山石径斜，\n白云生处有人家。\n停车坐爱枫林晚，\n霜叶红于二月花。',
+    '清明\n〔唐〕杜牧\n清明时节雨纷纷，\n路上行人欲断魂。\n借问酒家何处有？\n牧童遥指杏花村。',
+    '江南春\n〔唐〕杜牧\n千里莺啼绿映红，\n水村山郭酒旗风。\n南朝四百八十寺，\n多少楼台烟雨中。',
+    '蜂\n〔唐〕罗隐\n不论平地与山尖，\n无限风光尽被占。\n采得百花成蜜后，\n为谁辛苦为谁甜？',
+    '江上渔者\n〔宋〕范仲淹\n江上往来人，\n但爱鲈鱼美。\n君看一叶舟，\n出没风波里。',
+    '元日\n〔宋〕王安石\n爆竹声中一岁除，\n春风送暖入屠苏。\n千门万户曈曈日，\n总把新桃换旧符。',
+    '泊船瓜洲\n〔宋〕王安石\n京口瓜洲一水间，\n钟山只隔数重山。\n春风又绿江南岸，\n明月何时照我还？',
+    '书湖阴先生壁\n〔宋〕王安石\n茅檐长扫净无苔，\n花木成畦手自栽。\n一水护田将绿绕，\n两山排闼送青来。',
+    '梅花\n〔宋〕王安石\n墙角数枝梅，\n凌寒独自开。\n遥知不是雪，\n为有暗香来。',
+    '六月二十七日望湖楼醉书\n〔宋〕苏轼\n黑云翻墨未遮山，\n白雨跳珠乱入船。\n卷地风来忽吹散，\n望湖楼下水如天。',
+    '饮湖上初晴后雨\n〔宋〕苏轼\n水光潋滟晴方好，\n山色空蒙雨亦奇。\n欲把西湖比西子，\n淡妆浓抹总相宜。',
+    '惠崇春江晚景\n〔宋〕苏轼\n竹外桃花三两枝，\n春江水暖鸭先知。\n蒌蒿满地芦芽短，\n正是河豚欲上时。',
+    '题西林壁\n〔宋〕苏轼\n横看成岭侧成峰，\n远近高低各不同。\n不识庐山真面目，\n只缘身在此山中。',
+    '夏日绝句\n〔宋〕李清照\n生当作人杰，\n死亦为鬼雄。\n至今思项羽，\n不肯过江东。',
+    '三衢道中\n〔宋〕曾几\n梅子黄时日日晴，\n小溪泛尽却山行。\n绿阴不减来时路，\n添得黄鹂四五声。',
+    '示儿\n〔宋〕陆游\n死去元知万事空，\n但悲不见九州同。\n王师北定中原日，\n家祭无忘告乃翁。',
+    '秋夜将晓出篱门迎凉有感\n〔宋〕陆游\n三万里河东入海，\n五千仞岳上摩天。\n遗民泪尽胡尘里，\n南望王师又一年。',
+    '四时田园杂兴\n〔宋〕范成大\n昼出耘田夜绩麻，\n村庄儿女各当家。\n童孙未解供耕织，\n也傍桑阴学种瓜。',
+    '四时田园杂兴\n〔宋〕范成大\n梅子金黄杏子肥，\n麦花雪白菜花稀。\n日长篱落无人过，\n惟有蜻蜓蛱蝶飞。',
+    '小池\n〔宋〕杨万里\n泉眼无声惜细流，\n树阴照水爱晴柔。\n小荷才露尖尖角，\n早有蜻蜓立上头。',
+    '晓出净慈寺送林子方\n〔宋〕杨万里\n毕竟西湖六月中，\n风光不与四时同。\n接天莲叶无穷碧，\n映日荷花别样红。',
+    '春日\n〔宋〕朱熹\n胜日寻芳泗水滨，\n无边光景一时新。\n等闲识得东风面，\n万紫千红总是春。',
+    '观书有感\n〔宋〕朱熹\n半亩方塘一鉴开，\n天光云影共徘徊。\n问渠那得清如许？\n为有源头活水来。',
+    '题临安邸\n〔宋〕林升\n山外青山楼外楼，\n西湖歌舞几时休？\n暖风熏得游人醉，\n直把杭州作汴州。',
+    '游园不值\n〔宋〕叶绍翁\n应怜屐齿印苍苔，\n小扣柴扉久不开。\n春色满园关不住，\n一枝红杏出墙来。',
+    '乡村四月\n〔宋〕翁卷\n绿遍山原白满川，\n子规声里雨如烟。\n乡村四月闲人少，\n才了蚕桑又插田。',
+    '墨梅\n〔元〕王冕\n吾家洗砚池头树，\n朵朵花开淡墨痕。\n不要人夸好颜色，\n只留清气满乾坤。',
+    '石灰吟\n〔明〕于谦\n千锤万凿出深山，\n烈火焚烧若等闲。\n粉身碎骨浑不怕，\n要留清白在人间。',
+    '竹石\n〔清〕郑燮\n咬定青山不放松，\n立根原在破岩中。\n千磨万击还坚劲，\n任尔东西南北风。',
+    '己亥杂诗\n〔清〕龚自珍\n浩荡离愁白日斜，\n吟鞭东指即天涯。\n落红不是无情物，\n化作春泥更护花。',
+  ];
+
+  /* ============================================================
+     Sizing
+     ============================================================ */
+  function calcCellSize(numRows, maxCharsInRow) {
+    if (numRows === 0) return 50;
+    var wrap = document.querySelector('.grid-wrap');
+    if (!wrap) return 50;
+
+    // Height constraint
+    var availH = wrap.clientHeight - 20;
+    var gapH = (numRows - 1) * 6;
+    var fromH = Math.floor((availH - gapH) / numRows);
+
+    // Width constraint
+    var leftEl = document.querySelector('.left');
+    var leftW = leftEl ? leftEl.clientWidth - 40 : 500;
+    var fromW = Math.floor((leftW - (maxCharsInRow - 1) * 5) / maxCharsInRow);
+
+    var raw = Math.min(70, fromH, fromW);
+    return Math.max(24, raw);
+  }
+
+  /* ============================================================
+     Textarea auto-resize
+     ============================================================ */
+  function autoResize() {
+    var ta = poemInput;
+    ta.style.height = 'auto';
+    ta.style.height = Math.min(ta.scrollHeight, parseInt(getComputedStyle(ta).maxHeight)) + 'px';
+  }
+
+  /* ============================================================
+     Load Poem (render on left)
+     ============================================================ */
+  function loadPoem(text) {
+    if (isLooping) stopLoop();
+    stopAllCharLoops();
+    currentRaw = text;
+    var lines = text.split('\n');
+    var charRows = [];
+    lines.forEach(function (line) {
+      var chars = line.trim().split('').filter(function (c) {
+        return c >= '一' && c <= '鿿';
+      });
+      if (chars.length > 0) charRows.push(chars);
+    });
+
+    rebuildGrid(charRows);
+  }
+
+  /* ============================================================
+     Rebuild Grid
+     ============================================================ */
+  function rebuildGrid(charRows) {
+    writers = [];
+    isPlayAll = false;
+    playAllBtn.disabled = false;
+    playAllBtn.textContent = '▶ 播放全部';
+    if (isLooping) stopLoop();
+    loopBtn.disabled = false;
+    gridEl.innerHTML = '';
+
+    if (charRows.length === 0) {
+      gridEl.innerHTML = '<div class="grid-empty">未找到汉字，请检查输入</div>';
+      return;
+    }
+
+    var maxRowLen = charRows.reduce(function (max, row) { return Math.max(max, row.length); }, 0);
+    var cellSize = calcCellSize(charRows.length, maxRowLen);
+
+    charRows.forEach(function (chars) {
+      var rowDiv = document.createElement('div');
+      rowDiv.className = 'row';
+      chars.forEach(function (ch) {
+        var cell = document.createElement('div');
+        cell.className = 'cell';
+        cell.style.width  = cellSize + 'px';
+        cell.style.height = cellSize + 'px';
+        cell.style.fontSize = Math.round(cellSize * 0.38) + 'px';
+        cell.setAttribute('data-char', ch);
+        cell.setAttribute('role', 'button');
+        cell.setAttribute('tabindex', '0');
+        cell.setAttribute('aria-label', ch + ' 的笔画顺序');
+        cell.title = '点击播放 ' + ch + ' 的笔画';
+        rowDiv.appendChild(cell);
+        writers.push({ cell: cell, char: ch, animating: false, writer: null, charLoopActive: false });
+      });
+      gridEl.appendChild(rowDiv);
+    });
+
+    requestAnimationFrame(function () {
+      writers.forEach(function (entry) {
+        var el = entry.cell;
+        var s = el.clientWidth || cellSize;
+        try {
+          var w = HanziWriter.create(el, entry.char, {
+            width: s, height: s, padding: 4,
+            showCharacter: true, showOutline: true,
+            strokeColor: '#2d2d2d', radicalColor: '#c0392b',
+            delayBetweenStrokes: 150, strokeAnimationSpeed: 0.9,
+          });
+          entry.writer = w;
+        } catch (e) {
+          console.warn('HanziWriter failed:', entry.char);
+        }
+      });
+    });
+
+    writers.forEach(function (entry) {
+      entry.cell.addEventListener('click', function () { toggleCharLoop(entry); });
+      entry.cell.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleCharLoop(entry);
+        }
+      });
+    });
+  }
+
+  /* ============================================================
+     Animation — Per-character loop toggle
+     ============================================================ */
+  function toggleCharLoop(entry) {
+    if (!entry || !entry.writer) return;
+    if (entry.charLoopActive) {
+      stopCharLoop(entry);
+    } else {
+      if (isLooping) stopLoop();
+      stopAllCharLoops();        // stop any other character's loop first
+      entry.charLoopActive = true;
+      entry.cell.style.boxShadow = '0 0 0 2px #e67e22';
+      (function loopOne(ent) {
+        if (!ent.charLoopActive || !ent.writer) return;
+        ent.writer.showCharacter().then(function () {
+          if (!ent.charLoopActive) return;
+          return ent.writer.animateCharacter();
+        }).then(function () {
+          if (ent.charLoopActive) loopOne(ent);
+        }).catch(function () {
+          ent.charLoopActive = false;
+        });
+      })(entry);
+    }
+  }
+
+  function stopCharLoop(entry) {
+    entry.charLoopActive = false;
+    entry.animating = false;
+    entry.cell.style.boxShadow = '';
+    if (entry.writer) {
+      try { entry.writer.showCharacter(); } catch (e) {}
+    }
+  }
+
+  function stopAllCharLoops() {
+    writers.forEach(function (entry) { stopCharLoop(entry); });
+  }
+
+  /* ---- Play once (internal, for play-all) ---- */
+  function animateOnce(entry) {
+    if (!entry || !entry.writer || entry.animating) return Promise.resolve();
+    entry.animating = true;
+    return entry.writer.animateCharacter()
+      .then(function () { entry.animating = false; })
+      .catch(function () { entry.animating = false; });
+  }
+
+  function resetAll() {
+    if (isLooping) stopLoop();
+    stopAllCharLoops();
+    writers.forEach(function (entry) {
+      entry.animating = false;
+      if (entry.writer) try { entry.writer.showCharacter(); } catch (e) {}
+    });
+    if (isPlayAll) {
+      isPlayAll = false;
+      playAllBtn.disabled = false;
+      playAllBtn.textContent = '▶ 播放全部';
+    }
+  }
+
+  function playAll() {
+    if (isPlayAll || writers.length === 0) return;
+    stopAllCharLoops();
+    isPlayAll = true;
+    playAllBtn.disabled = true;
+    playAllBtn.textContent = '播放中…';
+    Promise.all(writers.map(function (entry) {
+      return animateOnce(entry);
+    })).then(function () {
+      isPlayAll = false;
+      playAllBtn.disabled = false;
+      playAllBtn.textContent = '▶ 播放全部';
+    });
+  }
+
+  /* ============================================================
+     Global Loop (🔁 button)
+     ============================================================ */
+  function toggleLoop() {
+    if (isLooping) { stopLoop(); }
+    else { startLoop(); }
+  }
+
+  function startLoop() {
+    if (writers.length === 0) return;
+    stopAllCharLoops();
+    isLooping = true;
+    loopBtn.textContent = '⏹ 停止';
+    loopBtn.classList.add('active');
+    playAllBtn.disabled = true;
+
+    writers.forEach(function (entry) {
+      entry.loopStop = false;
+      (function loopOne(ent) {
+        if (ent.loopStop || !ent.writer) return;
+        ent.writer.showCharacter().then(function () {
+          if (ent.loopStop) return;
+          return ent.writer.animateCharacter();
+        }).then(function () {
+          if (!ent.loopStop) loopOne(ent);
+        }).catch(function () {
+          ent.loopStop = true;
+        });
+      })(entry);
+    });
+  }
+
+  function stopLoop() {
+    isLooping = false;
+    loopBtn.textContent = '🔁 循环';
+    loopBtn.classList.remove('active');
+    playAllBtn.disabled = false;
+    writers.forEach(function (entry) {
+      entry.loopStop = true;
+      entry.animating = false;
+    });
+  }
+
+  /* ============================================================
+     Custom Confirm Dialog
+     ============================================================ */
+  var modalOverlay = document.getElementById('modalOverlay');
+  var modalMsg     = document.getElementById('modalMsg');
+  var modalConfirmBtn = document.getElementById('modalConfirm');
+  var modalCancelBtn  = document.getElementById('modalCancel');
+  var modalCallback   = null;
+
+  function showConfirm(msg, callback) {
+    modalMsg.textContent = msg;
+    modalCallback = callback;
+    modalOverlay.classList.add('active');
+  }
+
+  function closeModal() {
+    modalOverlay.classList.remove('active');
+    modalCallback = null;
+  }
+
+  modalConfirmBtn.addEventListener('click', function () {
+    var cb = modalCallback;
+    closeModal();
+    if (cb) cb();
+  });
+
+  modalCancelBtn.addEventListener('click', closeModal);
+  modalOverlay.addEventListener('click', function (e) {
+    if (e.target === modalOverlay) closeModal();
+  });
+
+  /* ============================================================
+     Operation Password
+     ============================================================ */
+  var opPwdOverlay  = document.getElementById('opPwdOverlay');
+  var opPwdInput    = document.getElementById('opPwdInput');
+  var opPwdError    = document.getElementById('opPwdError');
+  var opPwdCancel   = document.getElementById('opPwdCancel');
+  var opPwdConfirm  = document.getElementById('opPwdConfirm');
+  var opPwdCallback = null;
+  var OP_PASSWORD   = '987654';
+
+  function checkOpPassword(callback) {
+    opPwdInput.value = '';
+    opPwdError.classList.remove('active');
+    opPwdCallback = callback;
+    opPwdOverlay.classList.add('active');
+    setTimeout(function () { opPwdInput.focus(); }, 100);
+  }
+
+  function closeOpPwd() {
+    opPwdOverlay.classList.remove('active');
+    opPwdCallback = null;
+  }
+
+  opPwdConfirm.addEventListener('click', function () {
+    if (opPwdInput.value === OP_PASSWORD) {
+      var cb = opPwdCallback;
+      closeOpPwd();
+      if (cb) cb();
+    } else {
+      opPwdError.classList.add('active');
+      opPwdInput.value = '';
+      opPwdInput.focus();
+    }
+  });
+
+  opPwdCancel.addEventListener('click', closeOpPwd);
+  opPwdOverlay.addEventListener('click', function (e) {
+    if (e.target === opPwdOverlay) closeOpPwd();
+  });
+  opPwdInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') opPwdConfirm.click();
+  });
+
+  /* ============================================================
+     Collection Management
+     ============================================================ */
+  function makePoemLabel(text) {
+    var lines = text.trim().split('\n');
+    var label = lines[0].trim();
+    // Try to find author line (has Chinese-dynasty brackets or known patterns)
+    for (var i = 1; i < Math.min(lines.length, 4); i++) {
+      var l = lines[i].trim();
+      if (/[[〔（【《]/.test(l)) {
+        var author = l.replace(/[[\]〔〕【】《》()]/g, '').trim();
+        if (author) { label += ' · ' + author; }
+        break;
+      }
+    }
+    return label.length > 28 ? label.substring(0, 28) + '…' : label;
+  }
+
+  function addToCollection(text) {
+    // Deduplicate by text content
+    for (var i = 0; i < poemCollection.length; i++) {
+      if (poemCollection[i].text === text) {
+        return poemCollection[i].id;
+      }
+    }
+    var id = 'p' + (++poemIdCounter);
+    poemCollection.push({ id: id, label: makePoemLabel(text), text: text });
+    renderCollection();
+    return id;
+  }
+
+  function removeFromCollection(id) {
+    var idx = -1;
+    for (var i = 0; i < poemCollection.length; i++) {
+      if (poemCollection[i].id === id) { idx = i; break; }
+    }
+    if (idx === -1) return;
+
+    poemCollection.splice(idx, 1);
+    renderCollection();
+
+    if (id === currentPoemId) {
+      if (poemCollection.length > 0) {
+        var loadIdx = Math.min(idx, poemCollection.length - 1);
+        loadPoemById(poemCollection[loadIdx].id);
+      } else {
+        currentPoemId = null;
+        poemInput.value = '';
+        currentRaw = '';
+        gridEl.innerHTML = '<div class="grid-empty">暂无古诗，在右侧输入后点击"应用并收藏"</div>';
+        autoResize();
+      }
+    }
+  }
+
+  function loadPoemById(id) {
+    for (var i = 0; i < poemCollection.length; i++) {
+      if (poemCollection[i].id === id) {
+        currentPoemId = id;
+        poemInput.value = poemCollection[i].text;
+        loadPoem(poemCollection[i].text);
+        autoResize();
+        renderCollection();
+        break;
+      }
+    }
+  }
+
+  function renderCollection() {
+    collectionEl.innerHTML = '';
+
+    var filtered = poemCollection;
+    if (searchFilter) {
+      filtered = poemCollection.filter(function (p) {
+        return p.label.toLowerCase().indexOf(searchFilter) !== -1;
+      });
+    }
+
+    if (filtered.length === 0) {
+      var msg = searchFilter ? '未找到匹配"' + searchFilter + '"的古诗' : '暂无收藏';
+      collectionEl.innerHTML = '<div class="collect-empty">' + msg + '</div>';
+      return;
+    }
+
+    filtered.forEach(function (p, idx) {
+      var item = document.createElement('div');
+      item.className = 'collection-item' + (p.id === currentPoemId ? ' active' : '');
+
+      var num = document.createElement('span');
+      num.className = 'collect-num';
+      num.textContent = (idx + 1) + '.';
+
+      var title = document.createElement('span');
+      title.className = 'collect-title';
+      title.textContent = p.label;
+
+      var delBtn = document.createElement('button');
+      delBtn.className = 'collect-del';
+      delBtn.textContent = '×';
+      delBtn.title = '删除';
+
+      item.appendChild(num);
+      item.appendChild(title);
+      item.appendChild(delBtn);
+      collectionEl.appendChild(item);
+
+      item.addEventListener('click', function (e) {
+        if (e.target === delBtn) return;
+        loadPoemById(p.id);
+      });
+
+      delBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        showConfirm('确定要删除「' + p.label + '」吗？', function () {
+          checkOpPassword(function () {
+            removeFromCollection(p.id);
+          });
+        });
+      });
+    });
+  }
+
+  /* ============================================================
+     Events
+     ============================================================ */
+  playAllBtn.addEventListener('click', playAll);
+  loopBtn.addEventListener('click', toggleLoop);
+  resetBtn.addEventListener('click', resetAll);
+
+  applyBtn.addEventListener('click', function () {
+    var text = poemInput.value.trim();
+    if (!text) return;
+    checkOpPassword(function () {
+      var id = addToCollection(text);
+      currentPoemId = id;
+      loadPoem(text);
+      autoResize();
+    });
+  });
+
+  poemInput.addEventListener('input', autoResize);
+
+  searchInput.addEventListener('input', function () {
+    searchFilter = this.value.trim().toLowerCase();
+    renderCollection();
+  });
+
+  poemInput.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      applyBtn.click();
+    }
+  });
+
+  window.addEventListener('resize', function () {
+    if (currentRaw) loadPoem(currentRaw);
+  });
+
+  /* ============================================================
+     Init
+     ============================================================ */
+  DEFAULT_POEMS.forEach(function(text, index) {
+    var id = 'p' + (++poemIdCounter);
+    poemCollection.push({ id: id, label: makePoemLabel(text), text: text });
+    if (index === 0) {
+      currentPoemId = id;
+      poemInput.value = text;
+      loadPoem(text);
+    }
+  });
+  renderCollection();
+  autoResize();
+
+  } /* initApp end */
+
+})();
+</script>
+</body>
+</html>
