@@ -1,45 +1,5 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-  <style>
-/* 默认：竖屏（手机竖着拿）的样式 */
-@media (orientation: portrait) {
-  body {
-    background-color: #f0f8ff; /* 竖屏时背景色 */
-    font-size: 16px; /* 竖屏时字体大小 */
-  }
-  .container {
-    width: 95%; /* 竖屏时容器宽度 */
-    margin: 0 auto;
-  }
-  /* 这里可以写更多竖屏时的排版调整 */
-  .hanzi-container {
-    width: 100% !important;
-    height: auto !important;
-  }
-}
-
-/* 横屏（手机/平板横着拿）的样式 */
-@media (orientation: landscape) {
-  body {
-    background-color: #fff8dc; /* 横屏时背景色 */
-    font-size: 18px; /* 横屏时字体大一点 */
-  }
-  .container {
-    width: 70%; /* 横屏时容器变窄，居中显示 */
-    margin: 0 auto;
-  }
-  /* 这里可以写更多横屏时的排版调整 */
-  .hanzi-container {
-    width: 50% !important;
-    height: auto !important;
-    float: left; /* 比如横屏时汉字区左浮动，右边放说明 */
-  }
-  .text-desc {
-    width: 45%;
-    float: right;
-  }
-}
-</style>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
