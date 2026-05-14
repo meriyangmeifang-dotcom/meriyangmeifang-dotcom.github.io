@@ -442,22 +442,115 @@ body {
 }
 .btn-danger:hover { background: #c0392b; }
 
+/* ---- Operation Password Input ---- */
+.op-pwd-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 2px solid #e0d8ce;
+  border-radius: 8px;
+  font-size: 18px;
+  text-align: center;
+  outline: none;
+  font-family: inherit;
+  background: rgba(255,255,255,0.8);
+  transition: border-color 0.2s;
+}
+.op-pwd-input:focus { border-color: #d35400; }
+
+/* ---- Category Picker Modal ---- */
+.cat-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 6px 0;
+}
+.cat-pick-btn {
+  padding: 10px 20px;
+  border: 2px solid #e0d8ce;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.6);
+  color: #555;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  font-family: inherit;
+}
+.cat-pick-btn:hover {
+  background: #f0ebe3;
+  border-color: #d35400;
+  color: #d35400;
+}
+
+/* ---- Collapsible Categories ---- */
+.cat-section { margin-bottom: 2px; }
+
+.cat-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.12s;
+  flex-shrink: 0;
+}
+.cat-header:hover { background: rgba(0,0,0,0.04); }
+
+.cat-arrow {
+  font-size: 11px;
+  color: #bbb;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+  width: 14px;
+  text-align: center;
+}
+.cat-arrow.open { transform: rotate(90deg); }
+
+.cat-title {
+  font-size: 14px;
+  color: #777;
+  letter-spacing: 1px;
+  flex: 1;
+}
+
+.cat-count {
+  font-size: 12px;
+  color: #ccc;
+  flex-shrink: 0;
+}
+
+.cat-body {
+  display: none;
+  flex-direction: column;
+  gap: 1px;
+}
+.cat-body.open { display: flex; }
+
 /* ---- Responsive ---- */
 @media (max-width: 768px) {
   .container { flex-direction: column; padding: 10px; gap: 10px; }
-  .right { flex: none; height: 35%; }
-  .left  { flex: 1; }
-  .switcher textarea { font-size: 15px; }
+  .right { flex: none; max-height: 45vh; min-height: 0; }
+  .left  { flex: 1; min-height: 0; }
+  .switcher textarea { font-size: 15px; min-height: 44px; }
+  .switcher { padding: 10px; }
+  .grid-wrap { flex: 1; min-height: 0; }
+  .controls-wrap { gap: 4px; }
+  .btn { padding: 5px 16px; font-size: 13px; }
+  .hint { font-size: 12px; }
 }
 
 @media (max-width: 400px) {
   .container { padding: 6px; gap: 6px; }
-  .btn { padding: 5px 14px; font-size: 12px; }
-  .switcher { padding: 10px; }
-  .switcher textarea { font-size: 13px; padding: 6px 10px; }
+  .btn { padding: 4px 12px; font-size: 12px; }
+  .switcher { padding: 8px; gap: 6px; }
+  .switcher textarea { font-size: 13px; padding: 6px 10px; min-height: 38px; }
   .switcher-header { font-size: 13px; }
   .collection-item { padding: 5px 8px; }
   .collect-title { font-size: 13px; }
+  .collect-num { font-size: 12px; min-width: 22px; }
+  .controls-wrap { gap: 3px; }
+  .hint { font-size: 11px; }
 }
 
 /* ---- Password Gate ---- */
@@ -510,20 +603,6 @@ body {
   margin-top: 10px;
 }
 .password-error.active { display: block; }
-
-.op-pwd-input {
-  width: 100%;
-  padding: 8px 12px;
-  border: 2px solid #e0d8ce;
-  border-radius: 8px;
-  font-size: 18px;
-  text-align: center;
-  outline: none;
-  font-family: inherit;
-  background: rgba(255,255,255,0.8);
-  transition: border-color 0.2s;
-}
-.op-pwd-input:focus { border-color: #d35400; }
 
 </style>
 </head>
@@ -597,6 +676,21 @@ body {
     <div class="modal-actions" style="margin-top:14px;">
       <button class="btn btn-cancel" id="opPwdCancel">取消</button>
       <button class="btn btn-play" id="opPwdConfirm">确定</button>
+    </div>
+  </div>
+</div>
+
+<!-- Category Picker Modal -->
+<div class="modal-overlay" id="catPickerOverlay">
+  <div class="modal-box">
+    <div class="modal-msg">收藏到哪个目录？</div>
+    <div class="cat-picker">
+      <button class="btn cat-pick-btn" data-cat="primary">📚 小学古诗</button>
+      <button class="btn cat-pick-btn" data-cat="middle">📖 初中诗词</button>
+      <button class="btn cat-pick-btn" data-cat="extra">📂 课外收藏</button>
+    </div>
+    <div class="modal-actions" style="margin-top:12px;">
+      <button class="btn btn-cancel" id="catPickerCancel">取消</button>
     </div>
   </div>
 </div>
@@ -1052,12 +1146,49 @@ body {
   });
 
   /* ============================================================
+     Category Picker
+     ============================================================ */
+  var catPickerOverlay = document.getElementById('catPickerOverlay');
+  var catPickerCancel  = document.getElementById('catPickerCancel');
+  var catPickCallback  = null;
+
+  function showCategoryPicker(callback) {
+    catPickCallback = callback;
+    catPickerOverlay.classList.add('active');
+  }
+
+  function closeCatPicker() {
+    catPickerOverlay.classList.remove('active');
+    catPickCallback = null;
+  }
+
+  catPickerOverlay.addEventListener('click', function (e) {
+    if (e.target === catPickerOverlay) closeCatPicker();
+  });
+  catPickerCancel.addEventListener('click', closeCatPicker);
+  document.querySelectorAll('.cat-pick-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var cat = this.getAttribute('data-cat');
+      var cb = catPickCallback;
+      closeCatPicker();
+      if (cb) cb(cat);
+    });
+  });
+
+  /* ============================================================
      Collection Management
      ============================================================ */
+  var CATEGORIES = {
+    primary: { label: '📚 小学古诗', order: 1 },
+    middle:  { label: '📖 初中诗词', order: 2 },
+    extra:   { label: '📂 课外收藏', order: 3 },
+  };
+  var CAT_KEYS = ['primary', 'middle', 'extra'];
+  var collapsedCategories = { primary: false, middle: true, extra: true };
+
   function makePoemLabel(text) {
     var lines = text.trim().split('\n');
     var label = lines[0].trim();
-    // Try to find author line (has Chinese-dynasty brackets or known patterns)
     for (var i = 1; i < Math.min(lines.length, 4); i++) {
       var l = lines[i].trim();
       if (/[[〔（【《]/.test(l)) {
@@ -1069,15 +1200,15 @@ body {
     return label.length > 28 ? label.substring(0, 28) + '…' : label;
   }
 
-  function addToCollection(text) {
-    // Deduplicate by text content
+  function addToCollection(text, category) {
     for (var i = 0; i < poemCollection.length; i++) {
       if (poemCollection[i].text === text) {
         return poemCollection[i].id;
       }
     }
     var id = 'p' + (++poemIdCounter);
-    poemCollection.push({ id: id, label: makePoemLabel(text), text: text });
+    poemCollection.push({ id: id, label: makePoemLabel(text), text: text, category: category || 'extra' });
+    collapsedCategories[category || 'extra'] = true;
     renderCollection();
     return id;
   }
@@ -1119,56 +1250,119 @@ body {
     }
   }
 
+  function toggleCategory(catKey) {
+    collapsedCategories[catKey] = !collapsedCategories[catKey];
+    renderCollection();
+  }
+
   function renderCollection() {
     collectionEl.innerHTML = '';
 
-    var filtered = poemCollection;
-    if (searchFilter) {
-      filtered = poemCollection.filter(function (p) {
-        return p.label.toLowerCase().indexOf(searchFilter) !== -1;
-      });
-    }
+    var byCat = {};
+    CAT_KEYS.forEach(function (k) { byCat[k] = []; });
+    poemCollection.forEach(function (p) {
+      var cat = p.category || 'extra';
+      if (!byCat[cat]) byCat[cat] = [];
+      byCat[cat].push(p);
+    });
 
-    if (filtered.length === 0) {
-      var msg = searchFilter ? '未找到匹配"' + searchFilter + '"的古诗' : '暂无收藏';
+    var hasSearch = !!searchFilter;
+    var filteredCounts = {};
+    CAT_KEYS.forEach(function (k) {
+      if (hasSearch) {
+        filteredCounts[k] = byCat[k].filter(function (p) {
+          return p.label.toLowerCase().indexOf(searchFilter) !== -1;
+        });
+      } else {
+        filteredCounts[k] = byCat[k];
+      }
+    });
+
+    var totalFiltered = 0;
+    CAT_KEYS.forEach(function (k) { totalFiltered += filteredCounts[k].length; });
+
+    if (totalFiltered === 0) {
+      var msg = hasSearch ? '未找到匹配"' + searchFilter + '"的古诗' : '暂无收藏';
       collectionEl.innerHTML = '<div class="collect-empty">' + msg + '</div>';
       return;
     }
 
-    filtered.forEach(function (p, idx) {
-      var item = document.createElement('div');
-      item.className = 'collection-item' + (p.id === currentPoemId ? ' active' : '');
+    CAT_KEYS.forEach(function (catKey) {
+      var items = byCat[catKey];
+      var filtered = filteredCounts[catKey];
+      if (hasSearch && filtered.length === 0) return;
 
-      var num = document.createElement('span');
-      num.className = 'collect-num';
-      num.textContent = (idx + 1) + '.';
+      var section = document.createElement('div');
+      section.className = 'cat-section';
+
+      var header = document.createElement('div');
+      header.className = 'cat-header';
+      var isOpen = collapsedCategories[catKey];
+      var showOpen = hasSearch || isOpen;
+      header.setAttribute('data-cat', catKey);
+
+      var arrow = document.createElement('span');
+      arrow.className = 'cat-arrow' + (showOpen ? ' open' : '');
+      arrow.textContent = '▶';
 
       var title = document.createElement('span');
-      title.className = 'collect-title';
-      title.textContent = p.label;
+      title.className = 'cat-title';
+      title.textContent = CATEGORIES[catKey].label;
 
-      var delBtn = document.createElement('button');
-      delBtn.className = 'collect-del';
-      delBtn.textContent = '×';
-      delBtn.title = '删除';
+      var count = document.createElement('span');
+      count.className = 'cat-count';
+      count.textContent = '(' + filtered.length + ')';
 
-      item.appendChild(num);
-      item.appendChild(title);
-      item.appendChild(delBtn);
-      collectionEl.appendChild(item);
+      header.appendChild(arrow);
+      header.appendChild(title);
+      header.appendChild(count);
+      section.appendChild(header);
 
-      item.addEventListener('click', function (e) {
-        if (e.target === delBtn) return;
-        loadPoemById(p.id);
-      });
+      var body = document.createElement('div');
+      body.className = 'cat-body' + (showOpen ? ' open' : '');
 
-      delBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        showConfirm('确定要删除「' + p.label + '」吗？', function () {
-          checkOpPassword(function () {
-            removeFromCollection(p.id);
+      filtered.forEach(function (p, idx) {
+        var item = document.createElement('div');
+        item.className = 'collection-item' + (p.id === currentPoemId ? ' active' : '');
+
+        var num = document.createElement('span');
+        num.className = 'collect-num';
+        num.textContent = (idx + 1) + '.';
+
+        var titleEl = document.createElement('span');
+        titleEl.className = 'collect-title';
+        titleEl.textContent = p.label;
+
+        var delBtn = document.createElement('button');
+        delBtn.className = 'collect-del';
+        delBtn.textContent = '×';
+        delBtn.title = '删除';
+
+        item.appendChild(num);
+        item.appendChild(titleEl);
+        item.appendChild(delBtn);
+        body.appendChild(item);
+
+        item.addEventListener('click', function (e) {
+          if (e.target === delBtn) return;
+          loadPoemById(p.id);
+        });
+
+        delBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          showConfirm('确定要删除「' + p.label + '」吗？', function () {
+            checkOpPassword(function () {
+              removeFromCollection(p.id);
+            });
           });
         });
+      });
+
+      section.appendChild(body);
+      collectionEl.appendChild(section);
+
+      header.addEventListener('click', function () {
+        toggleCategory(catKey);
       });
     });
   }
@@ -1184,10 +1378,12 @@ body {
     var text = poemInput.value.trim();
     if (!text) return;
     checkOpPassword(function () {
-      var id = addToCollection(text);
-      currentPoemId = id;
-      loadPoem(text);
-      autoResize();
+      showCategoryPicker(function (cat) {
+        var id = addToCollection(text, cat);
+        currentPoemId = id;
+        loadPoem(text);
+        autoResize();
+      });
     });
   });
 
@@ -1214,7 +1410,7 @@ body {
      ============================================================ */
   DEFAULT_POEMS.forEach(function(text, index) {
     var id = 'p' + (++poemIdCounter);
-    poemCollection.push({ id: id, label: makePoemLabel(text), text: text });
+    poemCollection.push({ id: id, label: makePoemLabel(text), text: text, category: 'primary' });
     if (index === 0) {
       currentPoemId = id;
       poemInput.value = text;
